@@ -1,0 +1,446 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/804927696f06d877f3f1803e/w/5b75db19292e71970de02dee/e/ef6e972847fec8d82570b35e -->
+<mujoco model="microduck">
+  <compiler angle="radian" meshdir="../meshes" autolimits="true"/>
+  <default>
+    <default class="microduck">
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <!-- Additional joints_properties.xml -->
+  <default>
+    <default class="passive_wheel">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.0" frictionloss="0.0" armature="0.0001"/>
+    </default>
+    <default class="passive_joint">
+      <geom contype="0" conaffinity="0"/>
+      <joint damping="0.0" frictionloss="0.0" armature="0.0001"/>
+    </default>
+  </default>
+  <!-- Additional sensors.xml -->
+  <sensor>
+    <framequat name="orientation" objtype="site" noise="0.001" objname="imu"/>
+    <framepos name="position" objtype="site" noise="0.001" objname="imu"/>
+    <gyro name="angular-velocity" site="imu" noise="0.005" cutoff="34.9"/>
+    <velocimeter name="linear-velocity" site="imu" noise="0.001" cutoff="30"/>
+    <accelerometer name="linear-acceleration" site="imu" noise="0.005" cutoff="157"/>
+    <magnetometer name="magnetometer" site="imu"/>
+    <gyro name="imu_ang_vel" site="imu"/>
+    <velocimeter name="imu_lin_vel" site="imu"/>
+    <accelerometer name="imu_accel" site="imu"/>
+    <subtreeangmom name="root_angmom" body="trunk_base"/>
+  </sensor>
+  <!-- Additional additional.xml -->
+  <default>
+    <default class="self_collision_only">
+      <geom group="3" contype="2" conaffinity="2"/>
+    </default>
+    <equality solref="0.002 1" solimp="0.99 0.999 0.0005 0.5 2"/>
+  </default>
+  <!-- <contact> -->
+  <!-- Jaw collision mesh overlaps the bottom head shell by ~2cm because the closed -->
+  <!-- loop linkage positions it inside the head. Without these excludes the -->
+  <!-- self-collision sensor reports a constant 2 contacts, giving a -->
+  <!-- permanent ~-2.0 reward penalty in the standup env. -->
+  <!-- <exclude body1="jaw" body2="bottom_head_shell"/> -->
+  <!-- </contact> -->
+  <worldbody>
+    <light directional="true" diffuse=".4 .4 .4" specular="0.1 0.1 0.1" pos="0 0 5.0" dir="0 0 -1" castshadow="false"/>
+    <light directional="true" diffuse=".6 .6 .6" specular="0.2 0.2 0.2" pos="0 0 4" dir="0 0 -1"/>
+    <geom name="ground" type="plane" size="0 0 1" pos="0.001 0 0" quat="1 0 0 0" material="matplane" condim="4" friction="0.9 0.1 0.01" conaffinity="15"/>
+    <!-- Link trunk_base -->
+    <body name="trunk_base" pos="0 0 0.14" quat="1 0 0 0" childclass="microduck">
+      <freejoint name="trunk_base_freejoint"/>
+      <inertial pos="-0.0226332 -2.70828e-05 0.00280064" mass="0.199224" fullinertia="0.000123975 0.000145931 0.000115351 7.1651e-08 -2.06915e-05 1.32429e-07"/>
+      <!-- Part seeed_bearing__configuration__22x16x4 -->
+      <geom type="mesh" class="visual" pos="0.006 0.0175 -0.005" quat="1 0 0 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+      <!-- Part right_shell -->
+      <geom type="mesh" class="visual" pos="0.004 -0.0005 -0.0175" quat="0.7071067812 0 0 0.7071067812" mesh="right_shell" material="right_shell_material"/>
+      <!-- Part banana_pcb_locker -->
+      <geom type="mesh" class="visual" pos="0.0042 0 -0.0175215" quat="0.7071067812 0 0 0.7071067812" mesh="banana_pcb_locker" material="banana_pcb_locker_material"/>
+      <!-- Part trunk_base -->
+      <geom type="mesh" class="visual" pos="0.004 0 -0.0175" quat="0.7071067812 0 0 0.7071067812" mesh="trunk_base" material="trunk_base_material"/>
+      <!-- Part xl330 -->
+      <geom type="mesh" class="visual" pos="0.006 0.0175 0.0115" quat="0 0.7071067812 0 0.7071067812" mesh="xl330" material="xl330_material"/>
+      <!-- Part power_support -->
+      <geom type="mesh" class="visual" pos="0.004 0 -0.0175215" quat="0.7071067812 0 0 0.7071067812" mesh="power_support" material="power_support_material"/>
+      <!-- Part np_f970 -->
+      <geom type="mesh" class="visual" pos="-0.0359693 0 -0.00385049" quat="0.00617058875 0.7070798568 -0.7070798568 -0.00617058875" mesh="np_f970" material="np_f970_material"/>
+      <!-- Part xl330_2 -->
+      <geom type="mesh" class="visual" pos="0.006 -0.0175 0.0115" quat="0 0.7071067812 0 0.7071067812" mesh="xl330" material="xl330_material"/>
+      <!-- Part left_shell -->
+      <geom type="mesh" class="visual" pos="0.004 0 -0.0175785" quat="0.7071067812 0 0 0.7071067812" mesh="left_shell" material="left_shell_material"/>
+      <!-- Part seeed_bearing__configuration__22x16x4_2 -->
+      <geom type="mesh" class="visual" pos="0.006 -0.0175 -0.005" quat="1 0 0 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+      <!-- Frame imu -->
+      <site group="3" name="imu" pos="-0.021 6.64098e-05 -0.0146984" quat="1 0 0 0"/>
+      <geom name="trunk_base_body_left" class="collision" group="3" contype="1" conaffinity="1" pos="-0.016 0.023 0.0195" type="box" size="0.03 0.0075 0.0175" quat="1 0 0 0"/>
+      <geom name="trunk_base_body_right" class="collision" group="3" contype="1" conaffinity="1" pos="-0.016 -0.023 0.0195" type="box" size="0.03 0.0075 0.0175" quat="1 0 0 0"/>
+      <geom name="trunk_base_body_rear" class="collision" group="3" contype="1" conaffinity="1" pos="-0.033 0 0.0195" quat="1 0 0 0" type="box" size="0.0125 0.015 0.02"/>
+      <geom name="trunk_base_body_lower_bridge" class="collision" group="3" contype="1" conaffinity="1" pos="-0.00325 0 0.0085" quat="1 0 0 0" type="box" size="0.01725 0.015 0.0075"/>
+      <geom name="trunk_base_battery" class="collision" group="3" contype="1" conaffinity="1" pos="-0.036 0 -0.018" quat="1 0 0 0" type="box" size="0.011 0.018 0.0225"/>
+      <!-- Link yaw2roll -->
+      <body name="yaw2roll" pos="0.006 0.0175 -0.005" quat="1 0 0 0">
+        <!-- Joint from trunk_base to yaw2roll -->
+        <joint axis="0 0 1" name="left_hip_yaw" type="hinge" range="-0.5235987755982988 0.4363323129985824"/>
+        <inertial pos="0.00099414 0 -0.0168917" mass="0.0230406" fullinertia="3.41752e-06 4.1964e-06 2.3265e-06 0 5.0881e-08 0"/>
+        <!-- Part yaw2roll -->
+        <geom type="mesh" class="visual" pos="-0.002 -0.0175 -0.0125" quat="0.7071067812 0 0 0.7071067812" mesh="yaw2roll" material="yaw2roll_material"/>
+        <!-- Part xl330_3 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0125" quat="0 0 0 1" mesh="xl330" material="xl330_material"/>
+        <!-- Part seeed_bearing__configuration__22x16x4_3 -->
+        <geom type="mesh" class="visual" pos="0.0165 0 -0.0125" quat="0.7071067812 0 -0.7071067812 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+        <!-- Part bearing_roll -->
+        <geom type="mesh" class="visual" pos="-0.002 -0.0175 -0.0125" quat="0.7071067812 0 0 0.7071067812" mesh="bearing_roll" material="bearing_roll_material"/>
+        <geom name="yaw2roll_motor" class="collision" group="3" contype="1" conaffinity="1" pos="0 0 -0.018" quat="1 0 0 0" type="box" size="0.014 0.01 0.018"/>
+        <!-- Link hip_l -->
+        <body name="hip_l" pos="0.0165 0 -0.0125" quat="1 0 0 0">
+          <!-- Joint from yaw2roll to hip_l -->
+          <joint axis="1 0 0" name="left_hip_roll" type="hinge" range="-0.3839724354387525 0.3839724354387525"/>
+          <inertial pos="-0.00829992 0.014815 1.6179e-08" mass="0.00618934" fullinertia="6.51588e-07 8.60626e-07 1.15753e-06 3.89882e-07 0 0"/>
+          <!-- Part seeed_bearing__configuration__22x16x4_4 -->
+          <geom type="mesh" class="visual" pos="-0.0185 0.021 0" quat="0.5 -0.5 -0.5 -0.5" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+          <!-- Part hip_l -->
+          <geom type="mesh" class="visual" pos="-0.0185 -0.0175 0" quat="0.7071067812 0 0 0.7071067812" mesh="hip_l" material="hip_l_material"/>
+          <geom name="hip_l_outer_bracket" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0135 0.019 0" quat="1 0 0 0" type="box" size="0.014 0.002 0.01"/>
+          <geom name="hip_l_inner_bracket" class="collision" group="3" contype="1" conaffinity="1" pos="0.001 0.006 0" quat="1 0 0 0" type="box" size="0.002 0.014 0.01"/>
+          <geom name="hip_l_front_cover" class="collision" group="3" contype="1" conaffinity="1" pos="0.0045 0.0075 0" quat="1 0 0 0" type="box" size="0.0015 0.0125 0.005"/>
+          <!-- Link upper_leg_left -->
+          <body name="upper_leg_left" pos="-0.0185 0.025 0" quat="1 0 0 0">
+            <!-- Joint from hip_l to upper_leg_left -->
+            <joint axis="0 1 0" name="left_hip_pitch" type="hinge" range="-1.570796326795005 1.5707963267947882"/>
+            <inertial pos="-0.0228838 0.0134531 -0.006766" mass="0.0482067" fullinertia="1.03691e-05 1.98269e-05 1.68753e-05 -3.89298e-07 -4.41852e-06 -2.27982e-07"/>
+            <!-- Part upper_leg_left -->
+            <geom type="mesh" class="visual" pos="0 -0.0425 0" quat="0.5 -0.5 -0.5 0.5" mesh="upper_leg_left" material="upper_leg_left_material"/>
+            <!-- Part xl330_4 -->
+            <geom type="mesh" class="visual" pos="-0.0357771 0.0125 -0.022" quat="0 -0.7071067812 -0.7071067812 0" mesh="xl330" material="xl330_material"/>
+            <!-- Part upper_leg_rigidity_plate -->
+            <geom type="mesh" class="visual" pos="0 -0.0425 0" quat="0.5 -0.5 -0.5 0.5" mesh="upper_leg_rigidity_plate" material="upper_leg_rigidity_plate_material"/>
+            <!-- Part seeed_bearing__configuration__22x16x4_5 -->
+            <geom type="mesh" class="visual" pos="-0.0357771 -0.004 -0.022" quat="0.5 -0.5 -0.5 -0.5" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+            <!-- Part xl330_5 -->
+            <geom type="mesh" class="visual" pos="0 0.0125 0" quat="0.5 0.5 0.5 0.5" mesh="xl330" material="xl330_material"/>
+            <geom name="upper_leg_left_upper_motor" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0175 0.014 0" type="box" size="0.0275 0.0135 0.011" quat="1 0 0 0"/>
+            <geom name="upper_leg_left_lower_motor" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0355 0.014 -0.0155" type="box" size="0.0125 0.0135 0.018" quat="1 0 0 0"/>
+            <geom name="upper_leg_left_diagonal_shell" class="collision" group="3" contype="1" conaffinity="1" pos="-0.018 0.026 -0.01" quat="0.96221799352931 0 -0.27228024704047 0" type="box" size="0.027 0.0025 0.01"/>
+            <!-- Link leg -->
+            <body name="leg" pos="-0.0357771 -0.004 -0.022" quat="1 0 0 0">
+              <!-- Joint from upper_leg_left to leg -->
+              <joint axis="0 1 0" name="left_knee" type="hinge" range="-1.570796326794781 1.570796326795012"/>
+              <inertial pos="0 0.00953505 -0.0318937" mass="0.0215844" fullinertia="5.25056e-06 4.33925e-06 2.15507e-06 0 0 7.65005e-07"/>
+              <!-- Part leg -->
+              <geom type="mesh" class="visual" pos="0.022 -0.0385 -0.0357771" quat="0.7071067812 0 0 0.7071067812" mesh="leg" material="leg_material"/>
+              <!-- Part xl330_6 -->
+              <geom type="mesh" class="visual" pos="0 0.0115 -0.042" quat="0 0.7071067812 -0.7071067812 0" mesh="xl330" material="xl330_material"/>
+              <geom name="leg_motor" class="collision" group="3" contype="1" conaffinity="1" pos="0 0.013 -0.032" quat="1 0 0 0" type="box" size="0.01 0.01 0.015"/>
+              <geom name="leg_strut" class="collision" group="3" contype="1" conaffinity="1" pos="0 -0.003 -0.012" quat="1 0 0 0" type="box" size="0.0095 0.0025 0.02"/>
+              <!-- Link ankle_left -->
+              <body name="ankle_left" pos="0 0.026 -0.042" quat="1 0 0 0">
+                <!-- Joint from leg to ankle_left -->
+                <joint axis="0 1 0" name="left_ankle" type="hinge" range="-1.5707963267949019 1.5707963267948912"/>
+                <inertial pos="0.00615738 -0.0156586 -0.0137483" mass="0.0300246" fullinertia="5.91525e-06 7.74015e-06 1.11534e-05 -8.2152e-08 2.0535e-07 5.6714e-08"/>
+                <!-- Part sole_left -->
+                <geom type="mesh" class="visual" pos="0.022 -0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="sole_left" material="sole_left_material"/>
+                <!-- Part foot_left -->
+                <geom type="mesh" class="visual" pos="0.022 -0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="foot_left" material="foot_left_material"/>
+                <!-- Part seeed_bearing__configuration_default -->
+                <geom type="mesh" class="visual" pos="0 -0.0322 0" quat="0.7071067812 -0.7071067812 0 0" mesh="seeed_bearing__configuration_default" material="seeed_bearing__configuration_default_material"/>
+                <!-- Part ankle_left -->
+                <geom type="mesh" class="visual" pos="0.022 -0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="ankle_left" material="ankle_left_material"/>
+                <!-- Frame left_foot -->
+                <site group="3" name="left_foot" pos="0 -0.0140852 -0.0238146" quat="1 0 0 0"/>
+                <geom name="ankle_left_toe_outer" class="collision" group="3" contype="1" conaffinity="1" pos="0.006999998995405 -0.0146952731948 -0.018" quat="0.70613772537857 0.037007109063481 0.037007110055083 -0.70613770645768" type="box" size="0.0115 0.026999999769032 0.0050005"/>
+                <geom name="ankle_left_inner_support" class="collision" group="3" contype="1" conaffinity="1" pos="1.032770192278e-10 0.002 -0.001" quat="0.70710679065997 0.70710677171312 0 0" type="cylinder" size="0.01 0.0015000000130385"/>
+                <geom name="ankle_left_outer_support" class="collision" group="3" contype="1" conaffinity="1" pos="1.032770192278e-10 -0.031 -0.001" quat="0.70710679065997 0.70710677171312 0 0" type="cylinder" size="0.01 0.0015000000130385"/>
+                <geom name="ankle_left_sole_round_inner" class="collision" group="3" contype="1" conaffinity="1" pos="0.007 -0.0015 -0.0155" quat="0.70710678118828 0 0.70710678118482 0" type="cylinder" size="0.007 0.023"/>
+                <geom name="ankle_left_sole_round_outer" class="collision" group="3" contype="1" conaffinity="1" pos="0.007 -0.028 -0.018" quat="0.70710678118828 0 0.70710678118482 0" type="cylinder" size="0.007 0.025"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link neck -->
+      <body name="neck" pos="0.026 0.0145 0.0324215" quat="1 0 0 0">
+        <!-- Joint from trunk_base to neck -->
+        <joint axis="0 1 0" name="neck_pitch" type="hinge" range="-1.0471975511965976 1.5707963267948966"/>
+        <inertial pos="0 -0.0141665 0.025" mass="0.0368414" fullinertia="1.72925e-05 1.63707e-05 3.12694e-06 0 0 0"/>
+        <!-- Part neck -->
+        <geom type="mesh" class="visual" pos="-0.022 -0.028 -0.05" quat="0.7071067812 0 0 0.7071067812" mesh="neck" material="neck_material"/>
+        <!-- Part xl330_7 -->
+        <geom type="mesh" class="visual" pos="0 -0.0145 0" quat="0 -0.7071067812 0.7071067812 0" mesh="xl330" material="xl330_material"/>
+        <!-- Part xl330_8 -->
+        <geom type="mesh" class="visual" pos="0 -0.0145 0.05" quat="0.7071067812 0 0 -0.7071067812" mesh="xl330" material="xl330_material"/>
+        <!-- Part neck_2 -->
+        <geom type="mesh" class="visual" pos="-0.022 -0.003 -0.05" quat="0.7071067812 0 0 0.7071067812" mesh="neck" material="neck_material"/>
+        <geom name="neck_motor_column" class="collision" group="3" contype="1" conaffinity="1" pos="0 -0.0145 0.025" quat="1 0 0 0" type="box" size="0.01 0.013 0.034"/>
+        <!-- Link neck_pitch -->
+        <body name="neck_pitch" pos="0 0 0.05" quat="1 0 0 0">
+          <!-- Joint from neck to neck_pitch -->
+          <joint axis="0 1 0" name="head_pitch" type="hinge" range="-1.5707963267948974 1.5707963267948957"/>
+          <inertial pos="6.532999999e-09 -0.0145 0.0116641" mass="0.00572" fullinertia="1.09186e-06 5.12111e-07 9.66855e-07 0 0 0"/>
+          <!-- Part neck_pitch -->
+          <geom type="mesh" class="visual" pos="0 -0.0145 0.0287931" quat="0.7071067812 0 0 0.7071067812" mesh="neck_pitch" material="neck_pitch_material"/>
+          <!-- Part seeed_bearing__configuration__22x16x4_6 -->
+          <geom type="mesh" class="visual" pos="0 -0.0145 0.0207931" quat="0 0 1 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+          <!-- Link yaw_roll_motion -->
+          <body name="yaw_roll_motion" pos="0 -0.0145 0.0186931" quat="1 0 0 0">
+            <!-- Joint from neck_pitch to yaw_roll_motion -->
+            <joint axis="0 0 1" name="head_yaw" type="hinge" range="-2.967059728390373 2.967059728390348"/>
+            <inertial pos="-0.000166657 -0.00500964 0.0178065" mass="0.0486" fullinertia="6.97903e-06 8.10293e-06 9.57884e-06 3.21657e-07 -3.4797e-08 3.4295e-07"/>
+            <!-- Part yaw_roll_motion -->
+            <geom type="mesh" class="visual" pos="0 0 0.01" quat="0.7071067812 0 0 0.7071067812" mesh="yaw_roll_motion" material="yaw_roll_motion_material"/>
+            <!-- Part xl330_9 -->
+            <geom type="mesh" class="visual" pos="0 0 0.0145" quat="0.5 -0.5 -0.5 -0.5" mesh="xl330" material="xl330_material"/>
+            <!-- Part seeed_bearing__configuration__22x16x4_7 -->
+            <geom type="mesh" class="visual" pos="-0.016 0 0.0145" quat="0.7071067812 0 -0.7071067812 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+            <!-- Part seeed_bearing__configuration__22x16x4_8 -->
+            <geom type="mesh" class="visual" pos="0.018 0 0.0145" quat="0.7071067812 0 -0.7071067812 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+            <!-- Link jaw_soft -->
+            <body name="jaw_soft" pos="-0.0179 0 0.0145" quat="1 0 0 0">
+              <!-- Joint from yaw_roll_motion to jaw_soft -->
+              <joint axis="1 0 0" name="head_roll" type="hinge" range="-0.4363323129985735 0.43633231299859127"/>
+              <inertial pos="0.0324761 0.00120047 0.00460523" mass="0.188766" fullinertia="0.000149882 0.0002541 0.000320812 -4.18476e-06 -6.57154e-06 -6.32292e-07"/>
+              <!-- Part lens -->
+              <geom type="mesh" class="visual" pos="0.05548 -9.13778e-05 0.0155" quat="0.7071067812 0 0 -0.7071067812" mesh="lens" material="lens_material"/>
+              <!-- Part face_part -->
+              <geom type="mesh" class="visual" pos="0.0178 -9.13778e-05 -0.0045" quat="0.7071067812 0 0 0.7071067812" mesh="face_part" material="face_part_material"/>
+              <!-- Part xl330_10 -->
+              <geom type="mesh" class="visual" pos="0.018 0.0255 0.003" quat="0.5 0.5 -0.5 -0.5" mesh="xl330" material="xl330_material"/>
+              <!-- Part jaw_soft -->
+              <geom type="mesh" class="visual" pos="0.0179996 0 -0.0046" quat="0.7071067812 0 0 0.7071067812" mesh="jaw_soft" material="jaw_soft_material"/>
+              <!-- Part motor_support -->
+              <geom type="mesh" class="visual" pos="0.018 0 -0.0045" quat="0.7071067812 0 0 0.7071067812" mesh="motor_support" material="motor_support_material"/>
+              <!-- Part top_head_shell -->
+              <geom type="mesh" class="visual" pos="0.018 0 -0.0045" quat="0.7071067812 0 0 0.7071067812" mesh="top_head_shell" material="top_head_shell_material"/>
+              <!-- Part xl330_11 -->
+              <geom type="mesh" class="visual" pos="-0.0145 0 0" quat="0 0 -0.7071067812 -0.7071067812" mesh="xl330" material="xl330_material"/>
+              <!-- Part seeed_bearing__configuration_default_2 -->
+              <geom type="mesh" class="visual" pos="0.018 -0.04 0.0032" quat="0.7071067812 -0.7071067812 0 0" mesh="seeed_bearing__configuration_default" material="seeed_bearing__configuration_default_material"/>
+              <!-- Part elec_rpi_robot_hat_pcb -->
+              <geom type="mesh" class="visual" pos="0.0519 0.0289936 0.02694" quat="0.5 0.5 -0.5 -0.5" mesh="elec_rpi_robot_hat_pcb" material="elec_rpi_robot_hat_pcb_material"/>
+              <!-- Part soft_mouth_top -->
+              <geom type="mesh" class="visual" pos="0.0180814 1.7776e-08 -0.00420071" quat="0.7071067812 0 0 0.7071067812" mesh="soft_mouth_top" material="soft_mouth_top_material"/>
+              <!-- Part noenoeil -->
+              <geom type="mesh" class="visual" pos="0.0178 -9.13778e-05 -0.0045" quat="0.7071067812 0 0 0.7071067812" mesh="noenoeil" material="noenoeil_material"/>
+              <!-- Part jaw -->
+              <geom type="mesh" class="visual" pos="0.018 0 -0.0045" quat="0.7071067812 0 0 0.7071067812" mesh="jaw" material="jaw_material"/>
+              <!-- Part bottom_head_shell -->
+              <geom type="mesh" class="visual" pos="0.018 0 -0.0043" quat="0.7071067812 0 0 0.7071067812" mesh="bottom_head_shell" material="bottom_head_shell_material"/>
+              <!-- Part m12_lens_holder -->
+              <geom type="mesh" class="visual" pos="0.05558 -9.13778e-05 0.0155" quat="0.7071067812 0 0 -0.7071067812" mesh="m12_lens_holder" material="m12_lens_holder_material"/>
+              <!-- Part pcb__raspberry_pi_zero_2_w -->
+              <geom type="mesh" class="visual" pos="0.06001 -1.13778e-05 0.015435" quat="0 -0.7071067812 -0.7071067812 0" mesh="pcb__raspberry_pi_zero_2_w" material="pcb__raspberry_pi_zero_2_w_material"/>
+              <!-- Part speaker -->
+              <geom type="mesh" class="visual" pos="-0.0260226 -0.016786 0.01" quat="0.7071067812 0 0 0.7071067812" mesh="speaker" material="speaker_material"/>
+              <!-- Frame head_camera -->
+              <site group="3" name="head_camera" pos="0.0733 -9.13778e-05 0.0155" quat="1 0 0 0"/>
+              <camera name="head_camera" pos="0.0733 -9.13778e-05 0.0155" quat="0.7071067812 0 0.7071067812 0"/>
+              <!-- Frame tof -->
+              <site group="3" name="tof" pos="0.0733 0.0224086 0.0135" quat="1 0 0 0"/>
+              <!-- Frame head_imu -->
+              <site group="3" name="head_imu" pos="0.05106 0.000111069 0.0152323" quat="0.7071067812 0 -0.7071067812 0"/>
+              <!-- Frame mouth_tip -->
+              <site group="3" name="mouth_tip" pos="0.0777383 0 -0.00809334" quat="0.9999904827 0 0.004362849157 0"/>
+              <geom name="jaw_soft_rear_round" class="collision" group="3" contype="1" conaffinity="1" pos="-0.012 0 0.003" quat="1 0 0 0" type="cylinder" size="0.026 0.019"/>
+              <geom name="jaw_soft_rear_box" class="collision" group="3" contype="1" conaffinity="1" pos="-0.013 0 0.005" quat="1 0 0 0" type="box" size="0.012 0.032 0.021"/>
+              <geom name="jaw_soft_front_box" class="collision" group="3" contype="1" conaffinity="1" pos="0.058 0 0.006" quat="1 0 0 0" type="box" size="0.022 0.04 0.022"/>
+              <geom name="jaw_soft_top_bridge" class="collision" group="3" contype="1" conaffinity="1" pos="0.03049178284 0 0.02515679269" quat="0.998629534754565 0 -0.0523359562431137 0" type="box" size="0.0425 0.037 0.009"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <!-- Link bearing_roll -->
+      <body name="bearing_roll" pos="0.006 -0.0175 -0.005" quat="1 0 0 0">
+        <!-- Joint from trunk_base to bearing_roll -->
+        <joint axis="0 0 1" name="right_hip_yaw" type="hinge" range="-0.4363323129985824 0.5235987755982988"/>
+        <inertial pos="0.00099414 0 -0.0168917" mass="0.0230406" fullinertia="3.41752e-06 4.1964e-06 2.3265e-06 0 5.0881e-08 0"/>
+        <!-- Part yaw2roll_2 -->
+        <geom type="mesh" class="visual" pos="-0.002 -0.0175 -0.0125" quat="0.7071067812 0 0 0.7071067812" mesh="yaw2roll" material="yaw2roll_material"/>
+        <!-- Part xl330_12 -->
+        <geom type="mesh" class="visual" pos="0 0 -0.0125" quat="0 0 0 1" mesh="xl330" material="xl330_material"/>
+        <!-- Part bearing_roll_2 -->
+        <geom type="mesh" class="visual" pos="-0.002 -0.0175 -0.0125" quat="0.7071067812 0 0 0.7071067812" mesh="bearing_roll" material="bearing_roll_material"/>
+        <!-- Part seeed_bearing__configuration__22x16x4_9 -->
+        <geom type="mesh" class="visual" pos="0.0165 0 -0.0125" quat="0.7071067812 0 -0.7071067812 0" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+        <geom name="bearing_roll_motor" class="collision" group="3" contype="1" conaffinity="1" pos="0 0 -0.018" quat="1 0 0 0" type="box" size="0.014 0.01 0.018"/>
+        <!-- Link hip_l_2 -->
+        <body name="hip_l_2" pos="0.0165 0 -0.0125" quat="1 0 0 0">
+          <!-- Joint from bearing_roll to hip_l_2 -->
+          <joint axis="1 0 0" name="right_hip_roll" type="hinge" range="-0.3839724354387525 0.3839724354387525"/>
+          <inertial pos="-0.00829992 -0.014815 -1.621199999e-08" mass="0.00618934" fullinertia="6.51588e-07 8.60626e-07 1.15753e-06 -3.89882e-07 0 0"/>
+          <!-- Part hip_l_2 -->
+          <geom type="mesh" class="visual" pos="-0.0185 0.0175 0" quat="0 -0.7071067812 0.7071067812 0" mesh="hip_l" material="hip_l_material"/>
+          <!-- Part seeed_bearing__configuration__22x16x4_10 -->
+          <geom type="mesh" class="visual" pos="-0.0185 -0.025 0" quat="0.5 -0.5 -0.5 -0.5" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+          <geom name="hip_l_2_outer_bracket" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0135 -0.019 0" quat="1 0 0 0" type="box" size="0.014 0.002 0.01"/>
+          <geom name="hip_l_2_inner_bracket" class="collision" group="3" contype="1" conaffinity="1" pos="0.001 -0.006 0" quat="1 0 0 0" type="box" size="0.002 0.014 0.01"/>
+          <geom name="hip_l_2_front_cover" class="collision" group="3" contype="1" conaffinity="1" pos="0.0045 -0.0075 0" quat="1 0 0 0" type="box" size="0.0015 0.0125 0.005"/>
+          <!-- Link upper_leg_right -->
+          <body name="upper_leg_right" pos="-0.0185 -0.025 0" quat="1 0 0 0">
+            <!-- Joint from hip_l_2 to upper_leg_right -->
+            <joint axis="0 1 0" name="right_hip_pitch" type="hinge" range="-1.5707963267948664 1.5707963267949268"/>
+            <inertial pos="-0.0228838 -0.0134531 -0.006766" mass="0.0482067" fullinertia="1.03691e-05 1.98269e-05 1.68753e-05 3.89298e-07 -4.41852e-06 2.27982e-07"/>
+            <!-- Part xl330_13 -->
+            <geom type="mesh" class="visual" pos="-0.0357771 -0.0125 -0.022" quat="0 0.7071067812 -0.7071067812 0" mesh="xl330" material="xl330_material"/>
+            <!-- Part seeed_bearing__configuration__22x16x4_11 -->
+            <geom type="mesh" class="visual" pos="-0.0357771 0 -0.022" quat="0.5 -0.5 -0.5 -0.5" mesh="seeed_bearing__configuration__22x16x4" material="seeed_bearing__configuration__22x16x4_material"/>
+            <!-- Part upper_leg_rigidity_plate_2 -->
+            <geom type="mesh" class="visual" pos="0 -0.0435 0" quat="0.5 -0.5 -0.5 0.5" mesh="upper_leg_rigidity_plate" material="upper_leg_rigidity_plate_material"/>
+            <!-- Part upper_leg_right -->
+            <geom type="mesh" class="visual" pos="0 0.0425 0" quat="0.5 -0.5 -0.5 0.5" mesh="upper_leg_right" material="upper_leg_right_material"/>
+            <!-- Part xl330_14 -->
+            <geom type="mesh" class="visual" pos="0 -0.0125 0" quat="0.5 -0.5 0.5 -0.5" mesh="xl330" material="xl330_material"/>
+            <geom name="upper_leg_right_upper_motor" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0175 -0.014 0" type="box" size="0.0275 0.0135 0.011" quat="1 0 0 0"/>
+            <geom name="upper_leg_right_lower_motor" class="collision" group="3" contype="1" conaffinity="1" pos="-0.0355 -0.014 -0.0155" type="box" size="0.0125 0.0135 0.018" quat="1 0 0 0"/>
+            <geom name="upper_leg_right_diagonal_shell" class="collision" group="3" contype="1" conaffinity="1" pos="-0.018 -0.026 -0.01" quat="0.96221799352931 0 -0.27228024704047 0" type="box" size="0.027 0.0025 0.01"/>
+            <!-- Link leg_2 -->
+            <body name="leg_2" pos="-0.0357771 0.004 -0.022" quat="1 0 0 0">
+              <!-- Joint from upper_leg_right to leg_2 -->
+              <joint axis="0 1 0" name="right_knee" type="hinge" range="-1.570796326794932 1.570796326794861"/>
+              <inertial pos="0 -0.00953505 -0.0318937" mass="0.0215844" fullinertia="5.25056e-06 4.33925e-06 2.15507e-06 0 0 -7.65005e-07"/>
+              <!-- Part xl330_15 -->
+              <geom type="mesh" class="visual" pos="0 -0.0115 -0.042" quat="0 0.7071067812 0.7071067812 0" mesh="xl330" material="xl330_material"/>
+              <!-- Part leg_2 -->
+              <geom type="mesh" class="visual" pos="-0.022 0.0385 -0.0357771" quat="0.7071067812 0 0 -0.7071067812" mesh="leg" material="leg_material"/>
+              <geom name="leg_2_motor" class="collision" group="3" contype="1" conaffinity="1" pos="0 -0.013 -0.032" quat="1 0 0 0" type="box" size="0.01 0.01 0.015"/>
+              <geom name="leg_2_strut" class="collision" group="3" contype="1" conaffinity="1" pos="0 0.003 -0.012" quat="1 0 0 0" type="box" size="0.0095 0.0025 0.02"/>
+              <!-- Link ankle_right -->
+              <body name="ankle_right" pos="0 -0.026 -0.042" quat="1 0 0 0">
+                <!-- Joint from leg_2 to ankle_right -->
+                <joint axis="0 1 0" name="right_ankle" type="hinge" range="-1.5707963267948877 1.5707963267949054"/>
+                <inertial pos="0.00615539 0.0156566 -0.0137482" mass="0.0300251" fullinertia="5.91534e-06 7.74016e-06 1.11534e-05 8.247e-08 2.04877e-07 -5.7017e-08"/>
+                <!-- Part ankle_right -->
+                <geom type="mesh" class="visual" pos="0.022 0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="ankle_right" material="ankle_right_material"/>
+                <!-- Part sole_right -->
+                <geom type="mesh" class="visual" pos="0.022 0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="sole_right" material="sole_right_material"/>
+                <!-- Part seeed_bearing__configuration_default_3 -->
+                <geom type="mesh" class="visual" pos="0 0.0292 0" quat="0.7071067812 -0.7071067812 0 0" mesh="seeed_bearing__configuration_default" material="seeed_bearing__configuration_default_material"/>
+                <!-- Part foot_right -->
+                <geom type="mesh" class="visual" pos="0.022 0.0647 0.00622291" quat="0.7071067812 0 0 0.7071067812" mesh="foot_right" material="foot_right_material"/>
+                <!-- Frame right_foot -->
+                <site group="3" name="right_foot" pos="0 0.0140852 -0.0238146" quat="1 0 0 0"/>
+                <geom name="ankle_right_toe_outer" class="collision" group="3" contype="1" conaffinity="1" pos="0.006999998995404634 0.01469527319479922 -0.018" quat="0.70613772537857 -0.037007109063467 0.037007110055069 0.70613770645768" type="box" size="0.0115 0.026999999769032 0.0050005"/>
+                <geom name="ankle_right_inner_support" class="collision" group="3" contype="1" conaffinity="1" pos="1.0327701922777625e-10 -0.002 -0.001" quat="0.70710679065997 -0.70710677171312 0 0" type="cylinder" size="0.01 0.0015000000130385"/>
+                <geom name="ankle_right_outer_support" class="collision" group="3" contype="1" conaffinity="1" pos="1.0327701922777625e-10 0.031 -0.001" quat="0.70710679065997 -0.70710677171312 0 0" type="cylinder" size="0.01 0.0015000000130385"/>
+                <geom name="ankle_right_sole_round_inner" class="collision" group="3" contype="1" conaffinity="1" pos="0.007 0.0015 -0.0155" quat="0.70710678118828 0 0.70710678118482 0" type="cylinder" size="0.007 0.023"/>
+                <geom name="ankle_right_sole_round_outer" class="collision" group="3" contype="1" conaffinity="1" pos="0.007 0.028 -0.018" quat="0.70710678118828 0 0.70710678118482 0" type="cylinder" size="0.007 0.025"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="512"/>
+    <texture name="texplane" type="2d" builtin="checker" rgb1=".2 .3 .4" rgb2=".1 0.15 0.2" width="512" height="512" mark="cross" markrgb=".8 .8 .8"/>
+    <texture name="texplane2" type="2d" builtin="checker" rgb1="1 0.3137 0.1843" rgb2="0.0 0.30196 0.38039" width="512" height="512" mark="cross" markrgb=".8 .8 .8"/>
+    <material name="matplane" reflectance="0." texture="texplane" texrepeat="1 1" texuniform="true"/>
+    <material name="matplane2" reflectance="0.1" texture="texplane2" texrepeat="1 1" texuniform="true"/>
+    <mesh file="xl330.stl"/>
+    <mesh file="trunk_base.stl"/>
+    <mesh file="sole_right.stl"/>
+    <mesh file="power_support.stl"/>
+    <mesh file="bottom_head_shell.stl"/>
+    <mesh file="foot_right.stl"/>
+    <mesh file="foot_left.stl"/>
+    <mesh file="top_head_shell.stl"/>
+    <mesh file="yaw2roll.stl"/>
+    <mesh file="upper_leg_left.stl"/>
+    <mesh file="left_upper_leg.stl"/>
+    <mesh file="upper_leg_rigidity_plate.stl"/>
+    <mesh file="seeed_bearing__configuration_default.stl"/>
+    <mesh file="elec_rpi_robot_hat_pcb.stl"/>
+    <mesh file="yaw_roll_motion.stl"/>
+    <mesh file="np_f970.stl"/>
+    <mesh file="ankle_left.stl"/>
+    <mesh file="ankle_l_v1.stl"/>
+    <mesh file="neck.stl"/>
+    <mesh file="lens.stl"/>
+    <mesh file="sole_left.stl"/>
+    <mesh file="m12_lens_holder.stl"/>
+    <mesh file="leg.stl"/>
+    <mesh file="speaker.stl"/>
+    <mesh file="neck_pitch.stl"/>
+    <mesh file="pcb__raspberry_pi_zero_2_w.stl"/>
+    <mesh file="left_shell.stl"/>
+    <mesh file="soft_mouth_top.stl"/>
+    <mesh file="hip_l.stl"/>
+    <mesh file="bearing_roll.stl"/>
+    <mesh file="motor_support.stl"/>
+    <mesh file="upper_leg_right.stl"/>
+    <mesh file="right_upper_leg.stl"/>
+    <mesh file="face_part.stl"/>
+    <mesh file="noenoeil.stl"/>
+    <mesh file="jaw.stl"/>
+    <mesh file="jaw_soft.stl"/>
+    <mesh file="right_shell.stl"/>
+    <mesh file="seeed_bearing__configuration__22x16x4.stl"/>
+    <mesh file="banana_pcb_locker.stl"/>
+    <mesh file="ankle_right.stl"/>
+    <mesh file="ankle_r_v1.stl"/>
+    <material name="seeed_bearing__configuration__22x16x4_material" rgba="0.713725 0.760784 0.8 1"/>
+    <material name="right_shell_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="banana_pcb_locker_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="trunk_base_material" rgba="0.34902 0.376471 0.4 1"/>
+    <material name="xl330_material" rgba="0.286275 0.286275 0.286275 1"/>
+    <material name="power_support_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="np_f970_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="left_shell_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="yaw2roll_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="bearing_roll_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="hip_l_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="upper_leg_left_material" rgba="0.866667 0.866667 0.866667 1"/>
+    <material name="upper_leg_rigidity_plate_material" rgba="0.537255 0.854902 0.827451 1"/>
+    <material name="leg_material" rgba="0.811765 0.858824 0.898039 1"/>
+    <material name="sole_left_material" rgba="0.537255 0.854902 0.827451 1"/>
+    <material name="foot_left_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="seeed_bearing__configuration_default_material" rgba="0.713725 0.760784 0.8 1"/>
+    <material name="ankle_left_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="neck_material" rgba="0.8 0.8 0.8 1"/>
+    <material name="neck_pitch_material" rgba="0.34902 0.376471 0.4 1"/>
+    <material name="yaw_roll_motion_material" rgba="0.768627 0.886275 0.952941 1"/>
+    <material name="lens_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="face_part_material" rgba="0.34902 0.376471 0.4 1"/>
+    <material name="jaw_soft_material" rgba="0.85098 0.756863 0.866667 1"/>
+    <material name="motor_support_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="top_head_shell_material" rgba="0.901961 0.901961 0.901961 1"/>
+    <material name="elec_rpi_robot_hat_pcb_material" rgba="0.313725 0.486275 0.411765 1"/>
+    <material name="soft_mouth_top_material" rgba="0.85098 0.756863 0.866667 1"/>
+    <material name="noenoeil_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="jaw_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="bottom_head_shell_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="m12_lens_holder_material" rgba="0.262745 0.282353 0.301961 1"/>
+    <material name="pcb__raspberry_pi_zero_2_w_material" rgba="0.498039 0.498039 0.498039 1"/>
+    <material name="speaker_material" rgba="0.294118 0.290196 0.290196 1"/>
+    <material name="upper_leg_right_material" rgba="0.866667 0.866667 0.866667 1"/>
+    <material name="ankle_right_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="sole_right_material" rgba="0.537255 0.854902 0.827451 1"/>
+    <material name="foot_right_material" rgba="0.980392 0.713725 0.00392157 1"/>
+  </asset>
+  <!-- Torque inputs driven by the mjlab HD1910 BAM actuator. -->
+  <actuator>
+    <motor name="left_hip_yaw" joint="left_hip_yaw"/>
+    <motor name="left_hip_roll" joint="left_hip_roll"/>
+    <motor name="left_hip_pitch" joint="left_hip_pitch"/>
+    <motor name="left_knee" joint="left_knee"/>
+    <motor name="left_ankle" joint="left_ankle"/>
+    <motor name="neck_pitch" joint="neck_pitch"/>
+    <motor name="head_pitch" joint="head_pitch"/>
+    <motor name="head_yaw" joint="head_yaw"/>
+    <motor name="head_roll" joint="head_roll"/>
+    <motor name="right_hip_yaw" joint="right_hip_yaw"/>
+    <motor name="right_hip_roll" joint="right_hip_roll"/>
+    <motor name="right_hip_pitch" joint="right_hip_pitch"/>
+    <motor name="right_knee" joint="right_knee"/>
+    <motor name="right_ankle" joint="right_ankle"/>
+  </actuator>
+  <equality/>
+</mujoco>

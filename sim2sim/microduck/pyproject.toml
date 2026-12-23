@@ -1,0 +1,6 @@
+[project]
+name = "microduck-sim2sim"
+version = "0.1.0"
+description = "Standalone native MuJoCo and ONNX Microduck evaluation"
+requires-python = ">=3.12,<3.15"
+dependencies = ["mujoco==3.16.0", "numpy==2.5.1", "onnxruntime==1.30.0"]

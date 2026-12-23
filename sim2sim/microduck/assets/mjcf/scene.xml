@@ -1,0 +1,21 @@
+<mujoco model="Microduck roller recovery">
+  <include file="robot_rollers.xml"/>
+  <option timestep="0.005" integrator="implicitfast" cone="elliptic" impratio="20"
+          solver="Newton" iterations="10" tolerance="1e-8" ls_iterations="20"
+          ls_tolerance="0.01" ccd_iterations="50"/>
+  <statistic extent="2"/>
+  <visual>
+    <global fovy="50"/>
+  </visual>
+  <asset>
+    <texture name="floor_checker" type="2d" builtin="checker" width="300" height="300"
+             rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8"/>
+    <material name="floor_material" texture="floor_checker" texuniform="true"
+              texrepeat="4 4" reflectance="0.2"/>
+  </asset>
+  <worldbody>
+    <light name="sun" directional="true" pos="0 0 1.5" dir="0 0 -1"/>
+    <geom name="terrain" type="plane" size="0 0 0.01" material="floor_material"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,33 @@
+wandb/
+logs/
+onnx/
+videos/
+__pycache__/
+MUJOCO_LOG.TXT
+/:memory:.ses
+debug.py
+.vscode/
+*.ipynb_checkpoints/
+*_rerun*
+artifacts/
+.venv/
+render_robots.py
+benchmark_results/
+
+# Documentation outputs.
+**/_build/*
+**/generated/*
+
+# Local builds and machine-specific credentials.
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.netrc
+*.pem
+*.key
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

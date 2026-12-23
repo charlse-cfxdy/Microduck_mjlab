@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+title: Microduck-RL
+message: >-
+  Please cite Microduck-RL and acknowledge the underlying mjlab framework
+  using the paper listed below.
+type: software
+authors:
+  - name: Microduck-RL contributors
+  - name: The MjLab Developers
+keywords:
+  - microduck
+  - mujoco
+  - mujoco-warp
+  - reinforcement-learning
+  - robotics
+license: Apache-2.0
+preferred-citation:
+  type: article
+  title: >-
+    mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning
+  authors:
+    - given-names: Kevin
+      family-names: Zakka
+    - given-names: Qiayuan
+      family-names: Liao
+    - given-names: Brent
+      family-names: Yi
+    - given-names: Louis
+      family-names: Le Lay
+    - given-names: Koushil
+      family-names: Sreenath
+    - given-names: Pieter
+      family-names: Abbeel
+  year: 2026
+  url: https://arxiv.org/abs/2601.22074
+  identifiers:
+    - type: arxiv
+      value: 2601.22074

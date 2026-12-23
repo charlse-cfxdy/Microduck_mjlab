@@ -1,0 +1,108 @@
+# Microduck 平地动作跟踪
+# 从仓库根目录运行。先执行 uv sync --locked --extra cu128。
+# 这是分步复制的 Bash 命令速查表，请按目标选择代码块。各步变量在同一终端有效。
+# 完整说明见 docs/source/training/motion_imitation.rst 和 docs/microduck_cli.md。
+
+# 1. 从 1A 和 1B 中选一组，在同一终端继续执行第 2 步。
+# 两组默认用 No-State。如需标准版，改用各组末尾注释的 TASK 和 EXPERIMENT。
+# 已有 NPZ 可直接训练。需要转换其他 CSV 时参考第 8 步。
+
+# 1A. 轮滑版使用 robot_rollers.xml。已有对应 NPZ 时只需设置以下变量。
+CLIP=roller_skating
+MOTION=motions/tracking/microduck/npz/roller_50fps/$CLIP.npz
+TASK=Mjlab-Tracking-Flat-Microduck-Roller-No-State-Estimation
+EXPERIMENT=microduck_tracking_roller_no_state
+# TASK=Mjlab-Tracking-Flat-Microduck-Roller
+# EXPERIMENT=microduck_tracking_roller
+
+# 1B. 步行版使用 robot_walk.xml。dance.csv 的根高度偏移为 0.005 m。
+CLIP=dance
+MOTION=motions/tracking/microduck/npz/mimic_50fps/$CLIP.npz
+TASK=Mjlab-Tracking-Flat-Microduck-No-State-Estimation
+EXPERIMENT=microduck_tracking_no_state
+# TASK=Mjlab-Tracking-Flat-Microduck
+# EXPERIMENT=microduck_tracking
+
+# 2. 检查当前选择。步行与轮滑使用不同的 NPZ 和实验目录。
+echo "$TASK" "$EXPERIMENT" "$MOTION"
+
+# 3. 训练。默认 8000 次迭代，每 1000 次保存一次 checkpoint。
+# 默认示例只记录本地日志。使用 W&B 时可改为 --agent.logger wandb。
+# 使用 W&B 动作资产时，将 --env.commands.motion.motion-file "$MOTION"
+# 换成 --registry-name "组织名/motions/$CLIP:latest"。
+uv run --extra cu128 train-microduck "$TASK" \
+  --env.commands.motion.motion-file "$MOTION" \
+  --env.scene.num-envs 4096 \
+  --agent.run-name "$CLIP" \
+  --agent.logger tensorboard
+
+# 4. 按版本选择最近一次训练的最新 checkpoint。也可以手动指定 PT。
+RUN=$(ls -d logs/rsl_rl/"$EXPERIMENT"/*_"$CLIP" | tail -n 1)
+PT=$(ls -v "$RUN"/model_*.pt | tail -n 1)
+echo "$PT"
+
+# 5. 播放。改成 --viewer viser 可使用网页查看器。
+# Native 可追加 --record-video True，在关闭时将 60 fps MP4 保存到 PT 所在目录。
+uv run --extra cu128 play-microduck "$TASK" \
+  --checkpoint-file "$PT" --motion-file "$MOTION" --num-envs 1 --viewer native
+
+# 6. 评估。使用训练时的偏差终止条件和观测噪声，关闭轻推，从开头播放。
+uv run --extra cu128 evaluate-microduck "$TASK" \
+  --checkpoint-file "$PT" --motion-file "$MOTION" --num-envs 128 \
+  --output-file "$RUN/evaluation.json"
+
+# 7. 从同一任务继续训练，下面示例再训练 5000 次。
+uv run --extra cu128 train-microduck "$TASK" \
+  --env.commands.motion.motion-file "$MOTION" --env.scene.num-envs 4096 \
+  --agent.resume True --agent.load-checkpoint "$PT" \
+  --agent.run-name "${CLIP}_resume" --agent.max-iterations 5000 \
+  --agent.logger tensorboard
+
+# 8. 可选。重新转换示例 CSV，不覆盖已有动作。加 --render True 可预览 MP4。
+OUT=$(mktemp -d)
+CSV=motions/tracking/microduck/csv
+uv run --extra cu128 csv-to-npz-microduck --rollers True \
+  --input-file "$CSV/roller_30fps/roller_skating.csv" \
+  --output-file "$OUT/roller_skating.npz" --input-fps 30 --output-fps 50
+uv run --extra cu128 csv-to-npz-microduck \
+  --input-file "$CSV/mimic_30fps/dance.csv" --output-file "$OUT/dance.npz" \
+  --input-fps 30 --output-fps 50 --root-z-offset 0.005
+# 如需使用新文件，设置 MOTION="$OUT/$CLIP.npz" 后再运行训练命令。
+
+# 9. 辅助工具。场景导出会替换指定的目标目录，请使用专用目录。
+OUT=$(mktemp -d)
+uv run --extra cu128 export-scene-microduck "$TASK" --output-dir "$OUT/scene"
+uv run --extra cu128 visualize-terrain-microduck
+# 训练时加 --enable-nan-guard True，产生转储后再运行下一条。
+uv run --extra cu128 viz-nan-microduck /tmp/mjlab/nan_dumps/nan_dump_latest.npz
+
+# 数据和控制约定
+# CSV 每行 21 列。可不带表头，有表头时按列名重排。帧范围从 1 开始，不计表头。
+# 前 7 列为根位置 XYZ（米）与根姿态 XYZW，转换后四元数使用 WXYZ。
+# 后 14 列为关节角（弧度），与动作和导出模型顺序一致。
+# left_hip_yaw, left_hip_roll, left_hip_pitch, left_knee, left_ankle,
+# neck_pitch, head_pitch, head_yaw, head_roll,
+# right_hip_yaw, right_hip_roll, right_hip_pitch, right_knee, right_ankle
+# 轮滑 NPZ 的 passive_joint_pos 和 passive_joint_vel 各含 4 列，保存轮角与轮速。
+# 顺序为左前、左后、右前、右后。按平地无纵向滑移估算轮速，积分得到轮角。
+# 初始轮速取轮心沿滚动方向的速度除以轮半径，再减去脚踝绕轮轴的角速度。
+# 若参考帧中轮子离地或打滑，该估计仅用于初始化。重置后由仿真自由滚动。
+# 两类任务均只控制和观测 14 个舵机。轮滑跟踪左右踝架，奖励不约束车轮转角。
+# 标准版 actor 85 维，No-State 去掉 motion_anchor_pos_b 和 base_lin_vel 后为 79 维。
+# critic 均为 220 维。请使用对应模型和观测配置的 checkpoint。
+# 物理步长 5 ms，每 4 步推理一次。14 个关节的目标角均为默认角 + 0.25 × action。
+# 当前默认角全为零。仿真下发前另扣除随机编码器偏差。参考关节角仅作为指令输入。
+# 保存 checkpoint 时自动更新同目录的 <运行目录名>.onnx，输入 obs 和 time_step。
+# 输出 actions、joint_pos、joint_vel 以及 15 个刚体的世界位姿、线速度和角速度。
+# HD1910 使用 BAM m6、7.4 V 和固件 P 增益 kp_fw=5，导出信息中保留这些参数。
+# 四个任务的训练随机化集中在 env_cfgs.py 的 _configure_training_randomization。
+# 每 6～8 秒推一次，X/Y 各 ±0.3、Z ±0.1 m/s，roll/pitch 各 ±0.52、yaw ±0.78 rad/s。
+# 单独调 push.params["velocity_range"]。motion.velocity_range 控制参考帧初始化。
+# 启动时固定每台机器人的躯干质量和惯量倍率 0.9～1.1、足底或轮面摩擦系数 0.3～1.2、
+# 关节编码器偏差 ±0.015 rad 和 IMU 安装误差 0～6°。
+# 每回合重采样躯干和头颈各轴质心偏移 ±3 mm、关节 armature 和 BAM 摩擦倍率 0.9～1.1。
+# Actor 的相对姿态和角速度共用安装误差，各自延迟 0 或 20 ms，关节速度延迟 20 ms。
+# play 沿用原播放设置。evaluate 使用训练随机化并关闭定时推动。
+# 位置奖励的标准差和终止阈值是按小型机器人设置的初始值，可在以下文件调整。
+# src/mjlab/tasks/tracking/config/microduck/env_cfgs.py
+# PPO 与实验目录名在 src/mjlab/tasks/tracking/config/microduck/rl_cfg.py。
