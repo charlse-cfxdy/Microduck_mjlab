@@ -86,7 +86,8 @@ Recovery 在对应步态上增加倒地起身训练，建议从同一步态的�
 | 步行起身 | `Mjlab-AMP-Flat-Microduck-Walk-Recovery` | `microduck_amp_walk_recovery` |
 | 葫芦步 | `Mjlab-AMP-Flat-Microduck-Roller` | `microduck_amp_roller` |
 | 葫芦步起身 | `Mjlab-AMP-Flat-Microduck-Roller-Recovery` | `microduck_amp_roller_recovery` |
-
+| 交替蹬滑  |  开源整理中……
+| 交替蹬滑起身  | 开源整理中……
 轮滑训练默认读取 `roller_50fps/roller_skating.npz`。
 滑行稳定后，可用此实验的检查点[继续训练轮滑起身](docs/microduck_cli.md#续训与起身迁移)。
 
@@ -106,6 +107,7 @@ No-State 版本从策略输入移除参考锚点的相对位置和机身线速�
 | 步行模型 No-State | `Mjlab-Tracking-Flat-Microduck-No-State-Estimation` | `microduck_tracking_no_state` |
 | 轮滑模型 | `Mjlab-Tracking-Flat-Microduck-Roller` | `microduck_tracking_roller` |
 | 轮滑模型 No-State | `Mjlab-Tracking-Flat-Microduck-Roller-No-State-Estimation` | `microduck_tracking_roller_no_state` |
+| 交替蹬滑  |  开源整理中……
 
 例如，直接使用仓库内的舞蹈动作训练标准版 Tracking。
 
